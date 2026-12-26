@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: fund-tracker
+    runtime: docker
+    plan: starter
+    region: singapore
+    numInstances: 1
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_ID
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PORT
+        value: "8000"
